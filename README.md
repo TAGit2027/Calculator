@@ -9,7 +9,7 @@ Only the person hosting it needs a GitHub account. Everyone else just opens the 
 1. Sign in at https://github.com (a free account is enough).
 2. Click **+** (top right) → **New repository**. Name it `salary-calculator`, choose **Public**, and click **Create repository**.
 3. On the new repository page, click **uploading an existing file**.
-4. Unzip `salary-calculator.zip`. Select everything *inside* the folder (`index.html`, `sw.js`, `manifest.webmanifest`, `README.md`, and the `fonts`, `icons` and `vendor` folders) and drag it all into the upload area. Click **Commit changes**.
+4. Unzip `salary-calculator.zip`. Select everything *inside* the folder (`index.html`, `sw.js`, `manifest.webmanifest`, `README.md`, and the `fonts` and `icons` folders) and drag it all into the upload area. Click **Commit changes**.
 5. Go to **Settings → Pages**. Under *Build and deployment*, set Source to **Deploy from a branch** and Branch to **main** / **(root)**, then click **Save**.
 6. After 1–2 minutes the page shows your link: `https://<your-username>.github.io/salary-calculator/`
 

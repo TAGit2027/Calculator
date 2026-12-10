@@ -1,11 +1,10 @@
 // Offline support. Bump VERSION whenever you upload changed files,
 // so everyone's installed app picks up the new version.
-const VERSION = 'wrg-salary-v1.6';
+const VERSION = 'wrg-salary-v1.8';
 const FILES = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './vendor/html2canvas.min.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
