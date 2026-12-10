@@ -14,16 +14,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="WRG Salary">
 <style>
-/* ---------- Fonts (bundled for offline use) ---------- */
-@font-face{font-family:"Inter";font-weight:300;font-display:swap;src:url(fonts/inter-latin-300-normal.woff2) format("woff2")}
-@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Inter";font-weight:300 500;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+20B9}
-@font-face{font-family:"Inter";font-weight:600 700;font-display:swap;src:url(fonts/inter-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+20B9}
-@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
+/* ---------- Fonts: Raleway (bundled for offline use) ---------- */
+@font-face{font-family:"Raleway";font-weight:300;font-display:swap;src:url(fonts/raleway-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Raleway";font-weight:400;font-display:swap;src:url(fonts/raleway-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Raleway";font-weight:500;font-display:swap;src:url(fonts/raleway-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Raleway";font-weight:600;font-display:swap;src:url(fonts/raleway-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Raleway";font-weight:700;font-display:swap;src:url(fonts/raleway-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Raleway";font-weight:300;font-display:swap;src:url(fonts/raleway-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+20B9}
+@font-face{font-family:"Raleway";font-weight:400;font-display:swap;src:url(fonts/raleway-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+20B9}
+@font-face{font-family:"Raleway";font-weight:500;font-display:swap;src:url(fonts/raleway-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+20B9}
+@font-face{font-family:"Raleway";font-weight:600;font-display:swap;src:url(fonts/raleway-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+20B9}
+@font-face{font-family:"Raleway";font-weight:700;font-display:swap;src:url(fonts/raleway-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+20B9}
 
 /* ---------- White Rabbit palette (from whiterabbit.group) ---------- */
 :root{
@@ -32,22 +33,23 @@
   --text:#fafaf9; --text-2:#c2c1bd; --muted:#8d8d8b; --dim:#5a5a58;
   --red:#fa4c4f; --red-2:#ef4d4a; --red-soft:rgba(250,76,79,.12);
   --ok:#5fd39a;
-  --sans:"Inter",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"Raleway",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:var(--sans);
   --r:14px;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.45;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum";line-height:1.45;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(900px 480px at 50% -18%,rgba(250,76,79,.13),transparent 62%)}
 .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 20px 40px}
-.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.num{font-family:var(--sans);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
+input,button,select{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
 input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 
 /* header */
 header{display:flex;align-items:center;justify-content:space-between;padding:calc(20px + env(safe-area-inset-top)) 0 20px}
-.brand{font-size:19px;font-weight:500;letter-spacing:-.015em}
+.brand{font-size:20px;font-weight:600;letter-spacing:-.01em}
 .brand b{font-weight:700;color:var(--red)}
 .install{font-family:var(--mono);font-size:12px;color:var(--text-2);background:none;border:1px solid var(--line-2);padding:8px 14px;cursor:pointer;border-radius:999px;display:none}
 .install:hover{border-color:var(--red);color:var(--text)}
@@ -55,11 +57,12 @@ header{display:flex;align-items:center;justify-content:space-between;padding:cal
 /* ---------- control bar: Current CTC | Hike | Expected CTC ---------- */
 .ctrl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch;margin:4px 0 18px}
 .field{background:var(--surface);border:1px solid var(--line-2);border-radius:11px;padding:9px 12px;display:flex;flex-direction:column;justify-content:center}
-.field label{font-family:var(--mono);font-size:8.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.field label{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .money{display:flex;align-items:baseline;gap:5px;margin-top:3px}
-.money span{font-family:var(--mono);font-size:13px;color:var(--muted)}
-.money input{flex:1;min-width:0;width:100%;background:none;border:0;outline:0;color:var(--text);font-family:var(--mono);font-size:19.5px;font-weight:500;letter-spacing:-.03em;padding:0}
-.field .sub{margin-top:1px;font-family:var(--mono);font-size:8.75px;color:var(--muted);min-height:12px}
+.money span{font-family:var(--mono);font-size:15px;color:var(--muted)}
+.money input::placeholder{color:var(--text);opacity:1}
+.money input{flex:1;min-width:0;width:100%;background:none;border:0;outline:0;color:var(--text);font-family:var(--mono);font-size:22px;font-weight:600;letter-spacing:-.01em;padding:0}
+.field .sub{margin-top:2px;font-family:var(--mono);font-size:11.5px;color:var(--muted);min-height:16px}
 .field .sub b{color:var(--text-2);font-weight:500}
 .field .sub .up{color:var(--ok)} .field .sub .down{color:var(--red)}
 /* the core input stands out */
@@ -67,14 +70,15 @@ header{display:flex;align-items:center;justify-content:space-between;padding:cal
   box-shadow:0 0 0 3px rgba(250,76,79,.08),0 9px 22px -12px rgba(250,76,79,.45)}
 .field.primary label{color:var(--text)}
 .badge{font-size:9.5px;letter-spacing:.08em;color:#fff;background:var(--red);border-radius:999px;padding:2px 7px}
-.field.secondary .money input{color:var(--text-2)}
+.field.secondary .money input::placeholder{color:var(--text);opacity:1}
+.money input{color:var(--text-2)}
 .field.secondary:focus-within{border-color:var(--text-2)}
 
 .hike{background:var(--surface);border:1px solid var(--line-2);border-radius:11px;padding:9px 13px;display:flex;flex-direction:column;justify-content:center}
 .hike-row{display:flex;align-items:baseline;justify-content:space-between}
-.hike-row label{font-family:var(--mono);font-size:8.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
-.pct{font-family:var(--mono);font-weight:700;font-size:18px;color:var(--red);letter-spacing:-.03em}
-.pct small{font-size:11px;margin-left:1px}
+.hike-row label{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.pct{font-family:var(--mono);font-weight:700;font-size:22px;color:var(--red);letter-spacing:-.01em}
+.pct small{font-size:13px;margin-left:1px}
 .pct.neg{color:var(--muted)}
 input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:20px;background:transparent;cursor:pointer;margin:1px 0 0}
 input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--red) var(--fill,10%),var(--raised) var(--fill,10%))}
@@ -82,7 +86,7 @@ input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(
 input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--red)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6.5px;border-radius:50%;background:var(--text);border:4px solid var(--red);box-shadow:0 0 0 4px rgba(250,76,79,.18)}
 input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--text);border:4px solid var(--red)}
-.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;color:var(--dim);margin-top:2px}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:2px}
 .arrow{display:none}
 
 /* ---------- panels ---------- */
@@ -92,26 +96,26 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 .grid .panel-b table{flex:1;height:100%}
 .share{margin-top:18px}
 .panel-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
-.panel-h h2{margin:0;font-weight:500;font-size:16px;letter-spacing:-.01em}
-.panel-h h2::before{content:"// ";font-family:var(--mono);color:var(--red)}
-.panel-h .hint{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.panel-h h2{margin:0;font-weight:700;font-size:18px;letter-spacing:0}
+.panel-h h2::before{content:"// ";color:var(--red);font-weight:600}
+.panel-h .hint{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .panel-b{padding:4px 20px 16px}
 .warn{display:none;margin:14px 0 0;font-size:13px;color:#ffb4b5;background:var(--red-soft);border:1px solid rgba(250,76,79,.35);padding:8px 10px;border-radius:8px}
 
 /* tables */
 table{width:100%;border-collapse:collapse}
-th,td{padding:9px 0;text-align:right;font-size:14px}
+th,td{padding:10px 0;text-align:right;font-size:15.5px}
 th:first-child,td:first-child{text-align:left}
-thead th{font-family:var(--mono);font-weight:400;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:14px;border-bottom:1px solid var(--line)}
+thead th{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:14px;border-bottom:1px solid var(--line)}
 tbody td{border-bottom:1px solid var(--line);color:var(--text-2)}
 td.num{color:var(--text);white-space:nowrap;padding-left:10px}
-tr.sec td{font-family:var(--mono);font-size:11px;color:var(--red);text-transform:uppercase;letter-spacing:.08em;padding-top:18px;border-bottom:1px solid var(--line-2)}
+tr.sec td{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:.08em;padding-top:18px;border-bottom:1px solid var(--line-2)}
 tr.tot td{color:var(--text);font-weight:600;border-bottom:1px solid var(--line-2)}
 tr.tot td.num{font-weight:700}
 tr.grand td{color:var(--text);font-weight:600;border-top:1px solid var(--line-2)}
 tr.grand td.num{font-weight:700}
 tr.ctc td{color:var(--text);font-weight:600;border-bottom:0;padding-top:14px}
-tr.ctc td.big{color:var(--red);font-size:18px;font-weight:700}
+tr.ctc td.big{color:var(--red);font-size:20px;font-weight:700}
 td.chg,th.chg{color:var(--ok)!important;font-size:12.5px}
 th.chg{color:var(--muted)!important;font-size:11px;padding-left:12px;white-space:nowrap}
 .sm{display:none}
@@ -129,67 +133,69 @@ td.chg.down{color:var(--red)!important}
 .htable td.inc{color:var(--ok)}
 
 /* form */
-.form{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;padding-top:14px;align-items:end}
-.f label{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding-top:16px}
+.f label{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
 .f input{width:100%;height:44px;background:var(--bg);border:1px solid var(--line-2);border-radius:10px;color:var(--text);font-family:var(--sans);font-size:15px;padding:11px 12px;outline:0;color-scheme:dark}
 .f input:focus{border-color:var(--red)}
 .f.full{grid-column:1/-1}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
-.form .actions{margin:0;flex-wrap:nowrap}
-.form .actions .btn{flex:1;padding:11px 14px}
 .btn{font-family:var(--mono);font-size:13px;font-weight:500;border-radius:999px;padding:12px 20px;cursor:pointer;border:1px solid var(--red);background:var(--red);color:#fff}
 .btn:hover{background:var(--red-2)}
 .btn.ghost{background:none;color:var(--text-2);border-color:var(--line-2)}
 .btn.ghost:hover{color:var(--text);border-color:var(--text-2)}
 .note{font-size:12px;color:var(--muted);margin:12px 0 0}
 
-footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 /* modal */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
 .modal.open{display:flex}
-.modal-in{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r);max-width:560px;width:100%;max-height:92vh;display:flex;flex-direction:column}
+.modal-in{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r);max-width:560px;width:100%;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
 .modal-img{overflow:auto;padding:16px;background:var(--bg)}
+.modal-body{padding:4px 20px 20px}
+#stepImg{display:flex;flex-direction:column;min-height:0}
+#stepImg[hidden],#stepForm[hidden]{display:none}
+.btn.small{padding:7px 16px;font-size:12px}
 .modal-img img{width:100%;display:block;border-radius:6px}
-.modal .actions{padding:14px 20px;margin:0;border-top:1px solid var(--line)}
+.modal .actions{padding:14px 20px;margin:0;border-top:1px solid var(--line);justify-content:flex-end}
+#stepImg .actions{justify-content:flex-start}
+#stepImg #mBack{margin-right:auto}
 .x{background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer;line-height:1}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);font-family:var(--mono);font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;transition:.2s;z-index:60;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%)}
 
 /* ---------- shareable image ---------- */
 #card-host{position:fixed;left:-10000px;top:0}
-.sc{width:760px;background:#fff;color:#151514;font-family:var(--sans)}
+.sc{width:760px;background:#fff;color:#151514;font-family:var(--sans);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
 .sc-head{background:#080807;color:#fafaf9;padding:26px 34px}
-.sc-head .t{font-size:24px;font-weight:300;letter-spacing:-.02em}
-.sc-head .t b{font-weight:600}
+.sc-head .t{font-size:24px;font-weight:400;letter-spacing:0}
+.sc-head .t b{font-weight:700}
 .sc-bar{height:4px;background:#fa4c4f}
 .sc-body{padding:26px 34px 30px}
-.sc-name{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:0 0 16px}
+.sc-name{font-size:26px;font-weight:700;letter-spacing:-.01em;margin:0 0 16px}
 .sc-det{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin-bottom:22px}
 .sc-det span{display:block;font-family:var(--mono);font-size:10px;color:#8d8d8b;text-transform:uppercase;letter-spacing:.08em}
 .sc-det b{font-weight:500;font-size:15px}
-.sc table th,.sc table td{font-size:14px;padding:8px 0;color:#151514;border-bottom:1px solid #ededeb}
-.sc thead th{color:#8d8d8b;font-size:10.5px;border-bottom:1px solid #d9d9d6}
-.sc tr.sec td{color:#fa4c4f;border-bottom:1px solid #d9d9d6}
+.sc table th,.sc table td{font-size:14px !important;padding:8px 0;color:#151514;border-bottom:1px solid #ededeb}
+.sc thead th{color:#8d8d8b;font-size:10.5px !important;font-weight:400;border-bottom:1px solid #d9d9d6}
+.sc tr.sec td{font-size:11px !important;font-weight:400;color:#fa4c4f;border-bottom:1px solid #d9d9d6}
 .sc tr.tot td{border-bottom:1px solid #ededeb}
 .sc tr.grand td{color:#151514;font-weight:700;border-bottom:1px solid #ededeb}
 .sc tr.ctc td{color:#151514;font-size:16px;font-weight:700;padding:14px 0 0;border-bottom:0}
-.sc tr.ctc td.big{color:#fa4c4f;font-size:20px}
+.sc tr.ctc td.big{color:#fa4c4f;font-size:20px !important}
 .sc-foot{padding:0 34px 20px;font-family:var(--mono);font-size:10px;color:#a8a8a4}
 
 /* ---------- responsive ---------- */
 @media (max-width:900px){
   .ctrl{grid-template-columns:1fr;gap:10px}
   .grid{grid-template-columns:1fr}
-  .form{grid-template-columns:1fr 1fr}
-  .form .f.full,.form .actions{grid-column:1/-1}
 }
 @media (max-width:520px){
   .wrap{padding:0 14px 32px}
   header{padding-bottom:14px}
   .panel-h,.panel-b{padding-left:14px;padding-right:14px}
   .form{grid-template-columns:1fr}
-  th,td{font-size:13px}
+  th,td{font-size:14px}
   td.chg,th.chg{font-size:11.5px}
   .lg{display:none} .sm{display:inline}
 }
@@ -205,28 +211,28 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-fa
   <section class="ctrl">
     <div class="field primary">
       <label for="cur">Current CTC</label>
-      <div class="money"><span>₹</span><input id="cur" type="text" inputmode="numeric" autocomplete="off" value="1,800,000" aria-label="Current CTC per annum"></div>
+      <div class="money"><span>₹</span><input id="cur" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="Current CTC per annum"></div>
       <div class="sub" id="cur-sub"></div>
     </div>
 
     <div class="hike">
-      <div class="hike-row"><label for="slider">Hike</label><div class="pct" id="pct">10<small>%</small></div></div>
-      <input id="slider" type="range" min="0" max="100" step="1" value="10" aria-label="Hike percentage">
+      <div class="hike-row"><label for="slider">Hike</label><div class="pct" id="pct">0<small>%</small></div></div>
+      <input id="slider" type="range" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="Hike percentage">
       <div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
     </div>
 
     <div class="field primary">
       <label for="exp">Expected CTC</label>
-      <div class="money"><span>₹</span><input id="exp" type="text" inputmode="numeric" autocomplete="off" aria-label="Expected CTC per annum"></div>
+      <div class="money"><span>₹</span><input id="exp" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="Expected CTC per annum"></div>
       <div class="sub" id="exp-sub"></div>
     </div>
   </section>
 
   <section class="grid">
     <div class="panel">
-      <div class="panel-h"><h2>Salary break-up</h2></div>
+      <div class="panel-h"><h2>Salary break-up</h2><button class="btn small" id="shareBtn">Share ↗</button></div>
       <div class="panel-b">
-        <div class="warn" id="warn">This CTC is too low for the fixed allowances, so Special Allowance comes out negative. Please check the amount.</div>
+        <div class="warn" id="warn">Wrong Data Entered</div>
         <table id="breakup"></table>
       </div>
     </div>
@@ -236,31 +242,32 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-fa
     </div>
   </section>
 
-  <section class="panel share">
-    <div class="panel-h"><h2>Share break-up</h2></div>
-    <div class="panel-b">
-      <div class="form">
-        <div class="f"><label for="d-name">Name</label><input id="d-name" autocomplete="off" placeholder="e.g. Muhammad Ali S"></div>
-        <div class="f"><label for="d-des">Designation</label><input id="d-des" autocomplete="off" placeholder="e.g. AI Engineer"></div>
-        <div class="f"><label for="d-doj">Date of joining</label><input id="d-doj" type="date"></div>
-        <div class="f"><label for="d-loc">Work location</label><input id="d-loc" autocomplete="off" placeholder="e.g. Kochi"></div>
-        <div class="f"><label for="d-mgr">Reporting manager</label><input id="d-mgr" autocomplete="off" placeholder="e.g. Director of Engineering"></div>
-        <div class="actions"><button class="btn" id="genBtn">Generate image ↗</button><button class="btn ghost" id="clrBtn">Clear</button></div>
-      </div>
-    </div>
-  </section>
-
-  <footer><span>WRG Salary Calculator</span><span>v1.4 · works offline</span></footer>
+  <footer><span>WRG Salary Calculator</span><span>v1.6 · works offline</span></footer>
 </div>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Break-up image preview">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Share break-up">
   <div class="modal-in">
-    <div class="panel-h"><h2>Break-up copy</h2><button class="x" id="mClose" aria-label="Close">×</button></div>
-    <div class="modal-img"><img id="mImg" alt="Salary break-up image"></div>
-    <div class="actions">
-      <button class="btn" id="mShare">Share</button>
-      <button class="btn ghost" id="mDl">Download PNG</button>
-      <button class="btn ghost" id="mCopy">Copy image</button>
+    <div class="panel-h"><h2 id="mTitle">Share break-up</h2><button class="x" id="mClose" aria-label="Close">×</button></div>
+    <div id="stepForm">
+      <div class="modal-body">
+        <div class="form">
+          <div class="f full"><label for="d-name">Name</label><input id="d-name" autocomplete="off" placeholder="e.g. Muhammad Ali S"></div>
+          <div class="f"><label for="d-des">Designation</label><input id="d-des" autocomplete="off" placeholder="e.g. AI Engineer"></div>
+          <div class="f"><label for="d-doj">Date of joining</label><input id="d-doj" type="date"></div>
+          <div class="f"><label for="d-loc">Work location</label><input id="d-loc" autocomplete="off" placeholder="e.g. Kochi"></div>
+          <div class="f"><label for="d-mgr">Reporting manager</label><input id="d-mgr" autocomplete="off" placeholder="e.g. Director of Engineering"></div>
+        </div>
+      </div>
+      <div class="actions"><button class="btn ghost" id="clrBtn">Clear</button><button class="btn" id="genBtn">Generate</button></div>
+    </div>
+    <div id="stepImg" hidden>
+      <div class="modal-img"><img id="mImg" alt="Salary break-up image"></div>
+      <div class="actions">
+        <button class="btn ghost" id="mBack">← Back</button>
+        <button class="btn" id="mShare">Share</button>
+        <button class="btn ghost" id="mDl">Download PNG</button>
+        <button class="btn ghost" id="mCopy">Copy image</button>
+      </div>
     </div>
   </div>
 </div>
@@ -286,6 +293,7 @@ const RULES = {
 };
 
 function calc(ctc){
+  if(!ctc) return {ctc:0,gross:0,basic:0,hra:0,conv:0,med:0,special:0,pfEmp:0,pfEr:0,pt:0,lwf:0,ded:0,net:0};
   const gross = ctc/12;
   const basic = gross*RULES.basicPctOfGross;
   const hra   = basic*RULES.hraPctOfBasic;
@@ -319,7 +327,7 @@ const pctTxt = p => { const v = Math.round(p*100)/100; return (Number.isInteger(
 const $ = id => document.getElementById(id);
 
 /* ---------- state ---------- */
-const state = { cur: 1800000, pct: 10, exp: 1980000 };
+const state = { cur: 0, pct: 0, exp: 0 };
 
 /* money inputs keep commas while you type */
 function bindMoney(el, onValue){
@@ -356,23 +364,21 @@ function breakupTable(b, base){
 
 function render(){
   const cur = calc(state.cur), ex = calc(state.exp);
-  $('cur-sub').innerHTML = state.cur ? `<b>${inr(cur.gross)}</b> per month` : 'Enter the annual CTC';
+  $('cur-sub').innerHTML = `<b>${inr(cur.gross)}</b> per month`;
   const d = state.exp - state.cur;
-  $('exp-sub').innerHTML = state.exp ? `<b>${inr(ex.gross)}</b> per month${d? ` · <span class="${d>0?'up':'down'}">${sign(d)} PA</span>`:''}` : '';
+  $('exp-sub').innerHTML = `<b>${inr(ex.gross)}</b> per month${d&&state.cur&&state.exp? ` · <span class="${d>0?'up':'down'}">${sign(d)} PA</span>`:''}`;
   const p = $('pct'); p.innerHTML = `${state.cur? pctTxt(state.pct):0}<small>%</small>`; p.classList.toggle('neg', state.pct<0);
   sl.style.setProperty('--fill', sl.value+'%');
 
   $('warn').style.display = (state.exp>0 && ex.special<0) ? 'block':'none';
-  $('breakup').innerHTML = state.exp ? breakupTable(ex, null)
-    : '<tbody><tr><td style="padding:28px 0;color:var(--muted);text-align:center">Enter the Current CTC to see the break-up</td></tr></tbody>';
+  $('breakup').innerHTML = breakupTable(ex, null);
 
   let t = '<thead><tr><th>Hike %</th><th>Hike PA</th><th>Hike PM</th><th>₹/PM</th></tr></thead><tbody>';
-  if(state.cur) for(const s of RULES.hikeSteps){
+  for(const s of RULES.hikeSteps){
     const n = state.cur*(1+s/100);
-    const on = Math.abs(s-state.pct)<0.005;
-    t += `<tr data-p="${s}" class="${on?'on':''}"><td>${s}%</td><td class="num">${f(n)}</td><td class="num">${f(n/12)}</td><td class="num inc">+${f(n/12-state.cur/12)}</td></tr>`;
+    const on = state.cur>0 && Math.abs(s-state.pct)<0.005;
+    t += `<tr data-p="${s}" class="${on?'on':''}"><td>${s}%</td><td class="num">${f(n)}</td><td class="num">${f(n/12)}</td><td class="num inc">${state.cur?'+':''}${f(n/12-state.cur/12)}</td></tr>`;
   }
-  if(!state.cur) t += '<tr><td colspan="4" style="padding:28px 0;color:var(--muted);text-align:center">Enter the Current CTC</td></tr>';
   $('htable').innerHTML = t + '</tbody>';
 }
 $('htable').addEventListener('click', e=>{
@@ -381,6 +387,9 @@ $('htable').addEventListener('click', e=>{
   if(window.innerWidth<900) window.scrollTo({top:0,behavior:'smooth'});
 });
 $('clrBtn').addEventListener('click', ()=>['d-name','d-des','d-doj','d-loc','d-mgr'].forEach(id=>$(id).value=''));
+function showStep(img){ $('stepForm').hidden=img; $('stepImg').hidden=!img; $('mTitle').textContent = img ? 'Break-up copy' : 'Share break-up'; }
+$('shareBtn').addEventListener('click', ()=>{ showStep(false); $('modal').classList.add('open'); setTimeout(()=>$('d-name').focus(),50); });
+$('mBack').addEventListener('click', ()=>showStep(false));
 
 /* ---------- share image ---------- */
 const esc = s => String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -413,7 +422,7 @@ async function generate(){
   const file = new File([lastBlob],lastName,{type:'image/png'});
   $('mShare').style.display = (navigator.canShare && navigator.canShare({files:[file]})) ? '' : 'none';
   $('mCopy').style.display = (navigator.clipboard && window.ClipboardItem) ? '' : 'none';
-  $('modal').classList.add('open');
+  showStep(true);
 }
 $('genBtn').addEventListener('click', ()=>generate().catch(err=>{console.error(err); toast('Could not create the image');}));
 const closeM = ()=>$('modal').classList.remove('open');
@@ -432,8 +441,13 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   window.addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 
-expEl.value = f(state.exp);
-render();
+function resetAll(){
+  state.cur=0; state.pct=0; state.exp=0;
+  curEl.value=''; expEl.value=''; sl.value=0;
+  render();
+}
+resetAll();
+window.addEventListener('pageshow', e=>{ if(e.persisted) resetAll(); });
 </script>
 </body>
 </html>
