@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WRG Salary Calculator</title>
+<meta name="description" content="Salary break-up and hike calculator">
+<meta name="theme-color" content="#080807">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WRG Salary">
+<style>
+/* ---------- Fonts (bundled for offline use) ---------- */
+@font-face{font-family:"Inter";font-weight:300;font-display:swap;src:url(fonts/inter-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:300 500;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+20B9}
+@font-face{font-family:"Inter";font-weight:600 700;font-display:swap;src:url(fonts/inter-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+20B9}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
+
+/* ---------- White Rabbit palette (from whiterabbit.group) ---------- */
+:root{
+  --bg:#080807; --surface:#131313; --surface-2:#1b1b1a; --raised:#272725;
+  --line:rgba(250,250,249,.09); --line-2:rgba(250,250,249,.16);
+  --text:#fafaf9; --text-2:#c2c1bd; --muted:#8d8d8b; --dim:#5a5a58;
+  --red:#fa4c4f; --red-2:#ef4d4a; --red-soft:rgba(250,76,79,.12);
+  --ok:#5fd39a;
+  --sans:"Inter",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.45;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 480px at 50% -18%,rgba(250,76,79,.13),transparent 62%)}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 20px 40px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;padding:calc(20px + env(safe-area-inset-top)) 0 20px}
+.brand{font-size:19px;font-weight:500;letter-spacing:-.015em}
+.brand b{font-weight:700;color:var(--red)}
+.install{font-family:var(--mono);font-size:12px;color:var(--text-2);background:none;border:1px solid var(--line-2);padding:8px 14px;cursor:pointer;border-radius:999px;display:none}
+.install:hover{border-color:var(--red);color:var(--text)}
+
+/* ---------- control bar: Current CTC | Hike | Expected CTC ---------- */
+.ctrl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch;margin:4px 0 18px}
+.field{background:var(--surface);border:1px solid var(--line-2);border-radius:11px;padding:9px 12px;display:flex;flex-direction:column;justify-content:center}
+.field label{font-family:var(--mono);font-size:8.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.money{display:flex;align-items:baseline;gap:5px;margin-top:3px}
+.money span{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.money input{flex:1;min-width:0;width:100%;background:none;border:0;outline:0;color:var(--text);font-family:var(--mono);font-size:19.5px;font-weight:500;letter-spacing:-.03em;padding:0}
+.field .sub{margin-top:1px;font-family:var(--mono);font-size:8.75px;color:var(--muted);min-height:12px}
+.field .sub b{color:var(--text-2);font-weight:500}
+.field .sub .up{color:var(--ok)} .field .sub .down{color:var(--red)}
+/* the core input stands out */
+.field.primary{border:2px solid var(--red);background:linear-gradient(180deg,rgba(250,76,79,.10),var(--surface) 75%);
+  box-shadow:0 0 0 3px rgba(250,76,79,.08),0 9px 22px -12px rgba(250,76,79,.45)}
+.field.primary label{color:var(--text)}
+.badge{font-size:9.5px;letter-spacing:.08em;color:#fff;background:var(--red);border-radius:999px;padding:2px 7px}
+.field.secondary .money input{color:var(--text-2)}
+.field.secondary:focus-within{border-color:var(--text-2)}
+
+.hike{background:var(--surface);border:1px solid var(--line-2);border-radius:11px;padding:9px 13px;display:flex;flex-direction:column;justify-content:center}
+.hike-row{display:flex;align-items:baseline;justify-content:space-between}
+.hike-row label{font-family:var(--mono);font-size:8.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.pct{font-family:var(--mono);font-weight:700;font-size:18px;color:var(--red);letter-spacing:-.03em}
+.pct small{font-size:11px;margin-left:1px}
+.pct.neg{color:var(--muted)}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:20px;background:transparent;cursor:pointer;margin:1px 0 0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--red) var(--fill,10%),var(--raised) var(--fill,10%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--raised)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--red)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6.5px;border-radius:50%;background:var(--text);border:4px solid var(--red);box-shadow:0 0 0 4px rgba(250,76,79,.18)}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--text);border:4px solid var(--red)}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;color:var(--dim);margin-top:2px}
+.arrow{display:none}
+
+/* ---------- panels ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.grid .panel-b{flex:1;display:flex;flex-direction:column}
+.grid .panel-b table{flex:1;height:100%}
+.share{margin-top:18px}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.panel-h h2{margin:0;font-weight:500;font-size:16px;letter-spacing:-.01em}
+.panel-h h2::before{content:"// ";font-family:var(--mono);color:var(--red)}
+.panel-h .hint{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.panel-b{padding:4px 20px 16px}
+.warn{display:none;margin:14px 0 0;font-size:13px;color:#ffb4b5;background:var(--red-soft);border:1px solid rgba(250,76,79,.35);padding:8px 10px;border-radius:8px}
+
+/* tables */
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 0;text-align:right;font-size:14px}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:var(--mono);font-weight:400;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:14px;border-bottom:1px solid var(--line)}
+tbody td{border-bottom:1px solid var(--line);color:var(--text-2)}
+td.num{color:var(--text);white-space:nowrap;padding-left:10px}
+tr.sec td{font-family:var(--mono);font-size:11px;color:var(--red);text-transform:uppercase;letter-spacing:.08em;padding-top:18px;border-bottom:1px solid var(--line-2)}
+tr.tot td{color:var(--text);font-weight:600;border-bottom:1px solid var(--line-2)}
+tr.tot td.num{font-weight:700}
+tr.grand td{color:var(--text);font-weight:600;border-top:1px solid var(--line-2)}
+tr.grand td.num{font-weight:700}
+tr.ctc td{color:var(--text);font-weight:600;border-bottom:0;padding-top:14px}
+tr.ctc td.big{color:var(--red);font-size:18px;font-weight:700}
+td.chg,th.chg{color:var(--ok)!important;font-size:12.5px}
+th.chg{color:var(--muted)!important;font-size:11px;padding-left:12px;white-space:nowrap}
+.sm{display:none}
+td.chg.zero{color:var(--dim)!important}
+td.chg.down{color:var(--red)!important}
+
+/* hike table */
+.htable tbody tr{cursor:pointer}
+.htable tbody tr:hover td{background:rgba(250,250,249,.03)}
+.htable tbody tr.on td{background:var(--red-soft);color:var(--text)}
+.htable tbody tr.on td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+.htable td:first-child,.htable th:first-child{padding-left:10px}
+.htable td:last-child,.htable th:last-child{padding-right:10px}
+.htable td:first-child{font-family:var(--mono);font-weight:700;color:var(--text)}
+.htable td.inc{color:var(--ok)}
+
+/* form */
+.form{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;padding-top:14px;align-items:end}
+.f label{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.f input{width:100%;height:44px;background:var(--bg);border:1px solid var(--line-2);border-radius:10px;color:var(--text);font-family:var(--sans);font-size:15px;padding:11px 12px;outline:0;color-scheme:dark}
+.f input:focus{border-color:var(--red)}
+.f.full{grid-column:1/-1}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.form .actions{margin:0;flex-wrap:nowrap}
+.form .actions .btn{flex:1;padding:11px 14px}
+.btn{font-family:var(--mono);font-size:13px;font-weight:500;border-radius:999px;padding:12px 20px;cursor:pointer;border:1px solid var(--red);background:var(--red);color:#fff}
+.btn:hover{background:var(--red-2)}
+.btn.ghost{background:none;color:var(--text-2);border-color:var(--line-2)}
+.btn.ghost:hover{color:var(--text);border-color:var(--text-2)}
+.note{font-size:12px;color:var(--muted);margin:12px 0 0}
+
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-in{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r);max-width:560px;width:100%;max-height:92vh;display:flex;flex-direction:column}
+.modal-img{overflow:auto;padding:16px;background:var(--bg)}
+.modal-img img{width:100%;display:block;border-radius:6px}
+.modal .actions{padding:14px 20px;margin:0;border-top:1px solid var(--line)}
+.x{background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer;line-height:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);font-family:var(--mono);font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;transition:.2s;z-index:60;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+/* ---------- shareable image ---------- */
+#card-host{position:fixed;left:-10000px;top:0}
+.sc{width:760px;background:#fff;color:#151514;font-family:var(--sans)}
+.sc-head{background:#080807;color:#fafaf9;padding:26px 34px}
+.sc-head .t{font-size:24px;font-weight:300;letter-spacing:-.02em}
+.sc-head .t b{font-weight:600}
+.sc-bar{height:4px;background:#fa4c4f}
+.sc-body{padding:26px 34px 30px}
+.sc-name{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:0 0 16px}
+.sc-det{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin-bottom:22px}
+.sc-det span{display:block;font-family:var(--mono);font-size:10px;color:#8d8d8b;text-transform:uppercase;letter-spacing:.08em}
+.sc-det b{font-weight:500;font-size:15px}
+.sc table th,.sc table td{font-size:14px;padding:8px 0;color:#151514;border-bottom:1px solid #ededeb}
+.sc thead th{color:#8d8d8b;font-size:10.5px;border-bottom:1px solid #d9d9d6}
+.sc tr.sec td{color:#fa4c4f;border-bottom:1px solid #d9d9d6}
+.sc tr.tot td{border-bottom:1px solid #ededeb}
+.sc tr.grand td{color:#151514;font-weight:700;border-bottom:1px solid #ededeb}
+.sc tr.ctc td{color:#151514;font-size:16px;font-weight:700;padding:14px 0 0;border-bottom:0}
+.sc tr.ctc td.big{color:#fa4c4f;font-size:20px}
+.sc-foot{padding:0 34px 20px;font-family:var(--mono);font-size:10px;color:#a8a8a4}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .ctrl{grid-template-columns:1fr;gap:10px}
+  .grid{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr 1fr}
+  .form .f.full,.form .actions{grid-column:1/-1}
+}
+@media (max-width:520px){
+  .wrap{padding:0 14px 32px}
+  header{padding-bottom:14px}
+  .panel-h,.panel-b{padding-left:14px;padding-right:14px}
+  .form{grid-template-columns:1fr}
+  th,td{font-size:13px}
+  td.chg,th.chg{font-size:11.5px}
+  .lg{display:none} .sm{display:inline}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><b>WRG</b> Salary Calculator</div>
+    <button class="install" id="installBtn">+ Install app</button>
+  </header>
+
+  <section class="ctrl">
+    <div class="field primary">
+      <label for="cur">Current CTC</label>
+      <div class="money"><span>₹</span><input id="cur" type="text" inputmode="numeric" autocomplete="off" value="1,800,000" aria-label="Current CTC per annum"></div>
+      <div class="sub" id="cur-sub"></div>
+    </div>
+
+    <div class="hike">
+      <div class="hike-row"><label for="slider">Hike</label><div class="pct" id="pct">10<small>%</small></div></div>
+      <input id="slider" type="range" min="0" max="100" step="1" value="10" aria-label="Hike percentage">
+      <div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+    </div>
+
+    <div class="field primary">
+      <label for="exp">Expected CTC</label>
+      <div class="money"><span>₹</span><input id="exp" type="text" inputmode="numeric" autocomplete="off" aria-label="Expected CTC per annum"></div>
+      <div class="sub" id="exp-sub"></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <div class="panel-h"><h2>Salary break-up</h2></div>
+      <div class="panel-b">
+        <div class="warn" id="warn">This CTC is too low for the fixed allowances, so Special Allowance comes out negative. Please check the amount.</div>
+        <table id="breakup"></table>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><h2>Hike Progression</h2><span class="hint">tap a row to apply</span></div>
+      <div class="panel-b"><table class="htable" id="htable"></table></div>
+    </div>
+  </section>
+
+  <section class="panel share">
+    <div class="panel-h"><h2>Share break-up</h2></div>
+    <div class="panel-b">
+      <div class="form">
+        <div class="f"><label for="d-name">Name</label><input id="d-name" autocomplete="off" placeholder="e.g. Muhammad Ali S"></div>
+        <div class="f"><label for="d-des">Designation</label><input id="d-des" autocomplete="off" placeholder="e.g. AI Engineer"></div>
+        <div class="f"><label for="d-doj">Date of joining</label><input id="d-doj" type="date"></div>
+        <div class="f"><label for="d-loc">Work location</label><input id="d-loc" autocomplete="off" placeholder="e.g. Kochi"></div>
+        <div class="f"><label for="d-mgr">Reporting manager</label><input id="d-mgr" autocomplete="off" placeholder="e.g. Director of Engineering"></div>
+        <div class="actions"><button class="btn" id="genBtn">Generate image ↗</button><button class="btn ghost" id="clrBtn">Clear</button></div>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>WRG Salary Calculator</span><span>v1.4 · works offline</span></footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Break-up image preview">
+  <div class="modal-in">
+    <div class="panel-h"><h2>Break-up copy</h2><button class="x" id="mClose" aria-label="Close">×</button></div>
+    <div class="modal-img"><img id="mImg" alt="Salary break-up image"></div>
+    <div class="actions">
+      <button class="btn" id="mShare">Share</button>
+      <button class="btn ghost" id="mDl">Download PNG</button>
+      <button class="btn ghost" id="mCopy">Copy image</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div id="card-host"></div>
+
+<script src="vendor/html2canvas.min.js" defer></script>
+<script>
+/* =========================================================
+   SALARY RULES: change numbers here if the policy changes.
+   ========================================================= */
+const RULES = {
+  basicPctOfGross: 0.50,     // Basic Pay = 50% of monthly gross
+  hraPctOfBasic:   0.40,     // HRA = 40% of Basic
+  conveyance:      2000,     // per month
+  medical:         3000,     // per month
+  pfRate:          0.12,     // EPF = 12% of Basic ...
+  pfBasicCap:      25000,    // ... with Basic capped at 25,000 (max EPF 3,000)
+  profTaxAnnual:   2500,     // Profession Tax per year
+  lwfMonthly:      100,      // Labour Welfare Fund per month
+  medicalInsurance:500000,   // Additional benefit (not part of CTC)
+  hikeSteps: Array.from({length:20},(_, i)=>(i+1)*5) // Hike table: 5% ... 100%
+};
+
+function calc(ctc){
+  const gross = ctc/12;
+  const basic = gross*RULES.basicPctOfGross;
+  const hra   = basic*RULES.hraPctOfBasic;
+  const conv  = RULES.conveyance, med = RULES.medical;
+  const special = gross - basic - hra - conv - med;
+  const pfEmp = Math.min(basic, RULES.pfBasicCap)*RULES.pfRate;
+  const pfEr  = Math.min(basic, RULES.pfBasicCap)*RULES.pfRate;
+  const pt    = RULES.profTaxAnnual/12;
+  const lwf   = RULES.lwfMonthly;
+  const ded   = pfEmp + pfEr + pt + lwf;
+  return {ctc, gross, basic, hra, conv, med, special, pfEmp, pfEr, pt, lwf, ded, net: gross - ded};
+}
+const LINES = [
+  {sec:'Earnings'},
+  {k:'basic',l:'Basic Pay'},{k:'hra',l:'HRA'},{k:'conv',l:'Conveyance Allowance'},
+  {k:'med',l:'Medical Allowance'},{k:'special',l:'Special Allowance'},
+  {k:'gross',l:'Gross Salary',cls:'tot'},
+  {sec:'Deductions'},
+  {k:'pfEmp',l:'EPF (employee)'},{k:'pfEr',l:'EPF (employer)'},
+  {k:'pt',l:'Profession Tax'},{k:'lwf',l:'Labour Welfare Fund'},
+  {k:'ded',l:'Total Deductions',cls:'tot'},
+];
+
+/* ---------- formatting (US style: 1,800,000) ---------- */
+const nf = new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
+const r  = n => Math.round(n + (n>=0?1e-9:-1e-9));
+const f  = n => nf.format(r(n));
+const inr = n => '₹' + f(n);
+const sign = n => (r(n)>0?'+':r(n)<0?'−':'') + nf.format(Math.abs(r(n)));
+const pctTxt = p => { const v = Math.round(p*100)/100; return (Number.isInteger(v)? v : v.toFixed(2)); };
+const $ = id => document.getElementById(id);
+
+/* ---------- state ---------- */
+const state = { cur: 1800000, pct: 10, exp: 1980000 };
+
+/* money inputs keep commas while you type */
+function bindMoney(el, onValue){
+  el.addEventListener('input', ()=>{
+    const pos = el.selectionStart ?? el.value.length;
+    const before = el.value.slice(0,pos).replace(/\D/g,'').length;
+    const digits = el.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,11);
+    el.value = digits ? nf.format(+digits) : '';
+    let i=0,c=0; while(i<el.value.length && c<before){ if(/\d/.test(el.value[i])) c++; i++; }
+    try{ el.setSelectionRange(i,i); }catch(e){}
+    onValue(digits ? +digits : 0);
+  });
+}
+const curEl = $('cur'), expEl = $('exp'), sl = $('slider');
+bindMoney(curEl, v=>{ state.cur=v; state.exp=r(v*(1+state.pct/100)); expEl.value = state.exp? f(state.exp):''; render(); });
+bindMoney(expEl, v=>{ state.exp=v; state.pct = state.cur ? (v/state.cur-1)*100 : 0; sl.value = Math.max(0,Math.min(100,Math.round(state.pct))); render(); });
+sl.addEventListener('input', ()=>{ state.pct=+sl.value; state.exp=r(state.cur*(1+state.pct/100)); expEl.value = state.exp? f(state.exp):''; render(); });
+
+function breakupTable(b, base){
+  const showChg = base && r(b.ctc)!==r(base.ctc);
+  let h = `<thead><tr><th>Components</th><th>Monthly</th><th>Annually</th>${showChg?'<th class="chg"><span class="lg">Change PM</span><span class="sm">± PM</span></th>':''}</tr></thead><tbody>`;
+  const cols = showChg?4:3;
+  const chg = (a,c)=>{ const d=r(a)-r(c); return `<td class="num chg ${d===0?'zero':d<0?'down':''}">${d===0?'—':sign(d)}</td>`; };
+  for(const L of LINES){
+    if(L.sec){ h += `<tr class="sec"><td colspan="${cols}">${L.sec}</td></tr>`; continue; }
+    h += `<tr class="${L.cls||''}"><td>${L.l}</td><td class="num">${f(b[L.k])}</td><td class="num">${f(b[L.k]*12)}</td>${showChg?chg(b[L.k],base[L.k]):''}</tr>`;
+  }
+  h += `<tr class="grand"><td>Total Gross Salary</td><td class="num">${f(b.net)}</td><td class="num">${f(b.net*12)}</td>${showChg?chg(b.net,base.net):''}</tr>`;
+  h += `<tr class="sec"><td colspan="${cols}">Benefits</td></tr>`;
+  h += `<tr><td>Medical Insurance</td><td></td><td class="num">${f(RULES.medicalInsurance)}</td>${showChg?'<td></td>':''}</tr>`;
+  h += `<tr class="ctc"><td colspan="2">Cost to the Company (CTC)</td><td class="num big">${inr(b.ctc)}</td>${showChg?'<td></td>':''}</tr>`;
+  return h + '</tbody>';
+}
+
+function render(){
+  const cur = calc(state.cur), ex = calc(state.exp);
+  $('cur-sub').innerHTML = state.cur ? `<b>${inr(cur.gross)}</b> per month` : 'Enter the annual CTC';
+  const d = state.exp - state.cur;
+  $('exp-sub').innerHTML = state.exp ? `<b>${inr(ex.gross)}</b> per month${d? ` · <span class="${d>0?'up':'down'}">${sign(d)} PA</span>`:''}` : '';
+  const p = $('pct'); p.innerHTML = `${state.cur? pctTxt(state.pct):0}<small>%</small>`; p.classList.toggle('neg', state.pct<0);
+  sl.style.setProperty('--fill', sl.value+'%');
+
+  $('warn').style.display = (state.exp>0 && ex.special<0) ? 'block':'none';
+  $('breakup').innerHTML = state.exp ? breakupTable(ex, null)
+    : '<tbody><tr><td style="padding:28px 0;color:var(--muted);text-align:center">Enter the Current CTC to see the break-up</td></tr></tbody>';
+
+  let t = '<thead><tr><th>Hike %</th><th>Hike PA</th><th>Hike PM</th><th>₹/PM</th></tr></thead><tbody>';
+  if(state.cur) for(const s of RULES.hikeSteps){
+    const n = state.cur*(1+s/100);
+    const on = Math.abs(s-state.pct)<0.005;
+    t += `<tr data-p="${s}" class="${on?'on':''}"><td>${s}%</td><td class="num">${f(n)}</td><td class="num">${f(n/12)}</td><td class="num inc">+${f(n/12-state.cur/12)}</td></tr>`;
+  }
+  if(!state.cur) t += '<tr><td colspan="4" style="padding:28px 0;color:var(--muted);text-align:center">Enter the Current CTC</td></tr>';
+  $('htable').innerHTML = t + '</tbody>';
+}
+$('htable').addEventListener('click', e=>{
+  const tr=e.target.closest('tr[data-p]'); if(!tr) return;
+  sl.value = tr.dataset.p; sl.dispatchEvent(new Event('input'));
+  if(window.innerWidth<900) window.scrollTo({top:0,behavior:'smooth'});
+});
+$('clrBtn').addEventListener('click', ()=>['d-name','d-des','d-doj','d-loc','d-mgr'].forEach(id=>$(id).value=''));
+
+/* ---------- share image ---------- */
+const esc = s => String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate = v => v ? new Date(v+'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) : '';
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2200); }
+
+let lastBlob=null, lastName='Salary_Breakup.png';
+async function generate(){
+  if(typeof html2canvas!=='function'){ toast('Still loading, try again in a second'); return; }
+  if(!state.exp){ toast('Enter a CTC first'); return; }
+  const b = calc(state.exp);
+  const name = $('d-name').value.trim();
+  const det = [['Designation',$('d-des').value],['Date of joining',fmtDate($('d-doj').value)],['Work location',$('d-loc').value],['Reporting manager',$('d-mgr').value]];
+  const anyDet = det.some(x=>x[1] && x[1].trim());
+  $('card-host').innerHTML = `<div class="sc" id="sc">
+    <div class="sc-head"><div class="t"><b>Compensation</b> Break-Up</div></div>
+    <div class="sc-bar"></div>
+    <div class="sc-body">
+      ${name?`<h3 class="sc-name">${esc(name)}</h3>`:''}
+      ${anyDet?`<div class="sc-det">${det.map(([k,v])=>`<div><span>${k}</span><b>${esc(v)||'—'}</b></div>`).join('')}</div>`:''}
+      <table>${breakupTable(b,null)}</table>
+    </div>
+  </div>`;
+  await document.fonts.ready;
+  const canvas = await html2canvas($('sc'), {scale:2, backgroundColor:'#ffffff', logging:false});
+  lastBlob = await new Promise(res=>canvas.toBlob(res,'image/png'));
+  const nm = name.replace(/[^\p{L}\p{N} _-]/gu,'').replace(/\s+/g,'_');
+  lastName = `Salary_Breakup${nm?'_'+nm:''}.png`;
+  $('mImg').src = canvas.toDataURL('image/png');
+  const file = new File([lastBlob],lastName,{type:'image/png'});
+  $('mShare').style.display = (navigator.canShare && navigator.canShare({files:[file]})) ? '' : 'none';
+  $('mCopy').style.display = (navigator.clipboard && window.ClipboardItem) ? '' : 'none';
+  $('modal').classList.add('open');
+}
+$('genBtn').addEventListener('click', ()=>generate().catch(err=>{console.error(err); toast('Could not create the image');}));
+const closeM = ()=>$('modal').classList.remove('open');
+$('mClose').addEventListener('click', closeM);
+$('modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeM(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeM(); });
+$('mDl').addEventListener('click', ()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(lastBlob); a.download=lastName; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); });
+$('mShare').addEventListener('click', async ()=>{ try{ await navigator.share({files:[new File([lastBlob],lastName,{type:'image/png'})], title:'Salary break-up'}); }catch(e){} });
+$('mCopy').addEventListener('click', async ()=>{ try{ await navigator.clipboard.write([new ClipboardItem({'image/png':lastBlob})]); toast('Image copied'); }catch(e){ toast('Copy not supported here, use Download'); } });
+
+/* ---------- install / offline ---------- */
+let deferred=null;
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferred=e; $('installBtn').style.display='inline-block'; });
+$('installBtn').addEventListener('click', async ()=>{ if(!deferred) return; deferred.prompt(); await deferred.userChoice; deferred=null; $('installBtn').style.display='none'; });
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  window.addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+
+expEl.value = f(state.exp);
+render();
+</script>
+</body>
+</html>
