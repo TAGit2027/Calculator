@@ -1,22 +1,22 @@
 // Offline support. Bump VERSION whenever you upload changed files,
 // so everyone's installed app picks up the new version.
-const VERSION = 'wrg-salary-v2.0';
+const VERSION = 'wrg-salary-v2.1';
 const FILES = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/apple-touch-icon.png',
-  './icons/favicon-32.png',
-  './fonts/raleway-latin-300-normal.woff2',
-  './fonts/raleway-latin-400-normal.woff2',
-  './fonts/raleway-latin-500-normal.woff2',
-  './fonts/raleway-latin-600-normal.woff2',
-  './fonts/raleway-latin-700-normal.woff2',
-  './fonts/raleway-latin-ext-400-normal.woff2',
-  './fonts/raleway-latin-ext-600-normal.woff2',
-  './fonts/raleway-latin-ext-700-normal.woff2'
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png',
+  './favicon-32.png',
+  './raleway-latin-300-normal.woff2',
+  './raleway-latin-400-normal.woff2',
+  './raleway-latin-500-normal.woff2',
+  './raleway-latin-600-normal.woff2',
+  './raleway-latin-700-normal.woff2',
+  './raleway-latin-ext-400-normal.woff2',
+  './raleway-latin-ext-600-normal.woff2',
+  './raleway-latin-ext-700-normal.woff2'
 ];
 
 self.addEventListener('install', e => {
