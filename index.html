@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WRG Salary Calculator</title>
 <meta name="description" content="Salary break-up and hike calculator">
-<meta name="theme-color" content="#080807">
+<meta name="theme-color" content="#151514">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -28,18 +29,19 @@
 
 /* ---------- White Rabbit palette (from whiterabbit.group) ---------- */
 :root{
-  --bg:#080807; --surface:#131313; --surface-2:#1b1b1a; --raised:#272725;
-  --line:rgba(250,250,249,.09); --line-2:rgba(250,250,249,.16);
+  --bg:#0d0d0c; --surface:#181817; --surface-2:#1e1e1d; --raised:#2b2b2a;
+  --line:rgba(250,250,249,.10); --line-2:rgba(250,250,249,.18);
   --text:#fafaf9; --text-2:#c2c1bd; --muted:#8d8d8b; --dim:#5a5a58;
   --red:#fa4c4f; --red-2:#ef4d4a; --red-soft:rgba(250,76,79,.12);
   --ok:#5fd39a;
+  --page:linear-gradient(180deg,#151514 0,#0d0d0c 520px) fixed,#0d0d0c; --well:#0c0c0b; --warn:#ffb4b5; --scheme:dark;
   --sans:"Raleway",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:var(--sans);
   --r:14px;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum";line-height:1.45;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+body{margin:0;background:var(--page);color:var(--text);font-family:var(--sans);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum";line-height:1.45;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(900px 480px at 50% -18%,rgba(250,76,79,.13),transparent 62%)}
 .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 20px 40px}
@@ -80,6 +82,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding:cal
 .pct{font-family:var(--mono);font-weight:700;font-size:22px;color:var(--red);letter-spacing:-.01em}
 .pct small{font-size:13px;margin-left:1px}
 .pct.neg{color:var(--muted)}
+input[type=range]:focus{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 6px rgba(250,76,79,.35)}
 input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:20px;background:transparent;cursor:pointer;margin:1px 0 0}
 input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--red) var(--fill,10%),var(--raised) var(--fill,10%))}
 input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--raised)}
@@ -100,7 +104,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 .panel-h h2::before{content:"// ";color:var(--red);font-weight:600}
 .panel-h .hint{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .panel-b{padding:4px 20px 16px}
-.warn{display:none;margin:14px 0 0;font-size:13px;color:#ffb4b5;background:var(--red-soft);border:1px solid rgba(250,76,79,.35);padding:8px 10px;border-radius:8px}
+.warn{display:none;margin:14px 0 0;font-size:13px;color:var(--warn);background:var(--red-soft);border:1px solid rgba(250,76,79,.35);padding:8px 10px;border-radius:8px}
 
 /* tables */
 table{width:100%;border-collapse:collapse}
@@ -135,7 +139,7 @@ td.chg.down{color:var(--red)!important}
 /* form */
 .form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding-top:16px}
 .f label{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
-.f input{width:100%;height:44px;background:var(--bg);border:1px solid var(--line-2);border-radius:10px;color:var(--text);font-family:var(--sans);font-size:15px;padding:11px 12px;outline:0;color-scheme:dark}
+.f input{width:100%;height:44px;background:var(--well);border:1px solid var(--line-2);border-radius:10px;color:var(--text);font-family:var(--sans);font-size:15px;padding:11px 12px;outline:0;color-scheme:var(--scheme)}
 .f input:focus{border-color:var(--red)}
 .f input::placeholder{color:var(--dim);opacity:1}
 .datewrap{position:relative}
@@ -246,7 +250,7 @@ footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-fa
     </div>
   </section>
 
-  <footer><span>WRG Salary Calculator</span><span>v1.8 · works offline</span></footer>
+  <footer><span>WRG Salary Calculator</span><span>v2.0 · works offline</span></footer>
 </div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Share break-up">
